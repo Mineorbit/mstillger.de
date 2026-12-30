@@ -44,7 +44,9 @@ mstillger.de {
 	respond @badmethod 405
 
 	file_server {
-		hide .git .htaccess caddy
+		# Bare names here match any path component, including the root
+		# /usr/share/caddy itself, so don't list "caddy"; @hidden covers /caddy
+		hide .git .htaccess
 	}
 }
 
