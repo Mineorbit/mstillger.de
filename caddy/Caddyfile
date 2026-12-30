@@ -1,0 +1,55 @@
+{
+	# Address for certificate expiry and problem notices
+	email mineorbitbeta@gmail.com
+
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+# Headers shared by both sites
+(common_headers) {
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+		-X-Powered-By
+	}
+}
+
+mstillger.de {
+	import common_headers
+	root * /usr/share/caddy
+	encode zstd gzip
+
+	header {
+		Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+	}
+
+	# Block dotfiles/dot-directories (.git, .htaccess, .env, ...) except .well-known,
+	# and the server config folder in case it ever gets deployed into the web root
+	@hidden {
+		path /.* /*/.* /caddy /caddy/*
+		not path /.well-known/*
+	}
+	respond @hidden 404
+
+	# A static site only needs GET and HEAD
+	@badmethod not method GET HEAD
+	respond @badmethod 405
+
+	file_server {
+		hide .git .htaccess caddy
+	}
+}
+
+gitlab.mstillger.de {
+	import common_headers
+	encode zstd gzip
+	reverse_proxy localhost:84
+}
