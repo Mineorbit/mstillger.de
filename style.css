@@ -1,0 +1,25 @@
+body > h1:first-child,
+body > h2:first-child {
+  margin-top: 0;
+}
+
+ul.plain {
+  margin: 0;
+  padding: 0;
+}
+
+.w50 {
+  width: 50%;
+}
+
+.w45 {
+  width: 45%;
+}
+
+.w28 {
+  width: 28%;
+}
+
+.justify {
+  text-align: justify;
+}
