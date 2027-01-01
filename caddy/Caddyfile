@@ -31,6 +31,13 @@ mstillger.de {
 		Cross-Origin-Resource-Policy "same-origin"
 	}
 
+	# Song pages embed their PDFs in same-origin iframes and play MP3s
+	@lieder path /lieder /lieder/*
+	header @lieder {
+		Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; frame-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+		X-Frame-Options "SAMEORIGIN"
+	}
+
 	# Block dotfiles/dot-directories (.git, .htaccess, .env, ...) except .well-known,
 	# and the server config folder in case it ever gets deployed into the web root
 	@hidden {
